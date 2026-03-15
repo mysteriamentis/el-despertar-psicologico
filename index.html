@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Despertar Psicológico — Oferta Especial de Lanzamiento</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,500;0,700;1,400&family=Tenor+Sans&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#080C18;--navy:#0F1525;--deep:#161E32;--panel:#1C2540;
+  --gold:#C9AA71;--gold2:#E3CB8D;--gold3:#F6E8C4;--amber:#D4A843;
+  --ivory:#F9F5EE;--cream:#EFE8D8;--parch:#E6DAC4;
+  --muted:#8A8AAA;--red:#E85D5D;--green:#4CAF7D;
+}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--ivory);font-family:'Cormorant Garamond',serif;overflow-x:hidden;cursor:none}
+
+/* CURSOR */
+#cur{position:fixed;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s;mix-blend-mode:difference}
+#cur-r{position:fixed;width:32px;height:32px;border:1px solid rgba(201,170,113,.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .15s ease,width .3s,height .3s}
+
+/* URGENCY BAR */
+.urgency-bar{
+  background:linear-gradient(90deg,#8B0000,#B22222,#8B0000);
+  background-size:200% 100%;
+  animation:bar-shimmer 3s linear infinite;
+  padding:12px 20px;text-align:center;position:relative;z-index:100;
+  border-bottom:2px solid rgba(255,100,100,.3);
+}
+@keyframes bar-shimmer{0%{background-position:0%}100%{background-position:200%}}
+.urgency-bar-inner{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.urgency-fire{font-size:18px;animation:fire-bounce .6s ease-in-out infinite alternate}
+@keyframes fire-bounce{from{transform:scale(1)}to{transform:scale(1.2)}}
+.urgency-text{font-family:'Tenor Sans',sans-serif;font-size:12px;letter-spacing:.2em;color:#fff;text-transform:uppercase}
+.urgency-text strong{color:#FFD700}
+#countdown{display:flex;gap:8px;align-items:center}
+.cd-unit{background:rgba(0,0,0,.4);border:1px solid rgba(255,215,0,.4);padding:4px 10px;text-align:center;min-width:44px}
+.cd-num{font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:#FFD700;display:block;line-height:1}
+.cd-label{font-family:'Tenor Sans',sans-serif;font-size:8px;letter-spacing:.15em;color:rgba(255,255,255,.6);text-transform:uppercase}
+.cd-sep{color:#FFD700;font-size:18px;font-weight:900;margin-top:-4px}
+
+/* STICKY BUY BAR */
+.sticky-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:200;
+  background:rgba(8,12,24,.97);
+  border-top:2px solid var(--gold);
+  padding:14px 40px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  transform:translateY(100%);transition:transform .4s ease;
+  backdrop-filter:blur(12px);
+}
+.sticky-bar.visible{transform:translateY(0)}
+.sticky-price-wrap{display:flex;align-items:center;gap:14px}
+.sticky-old{font-family:'Tenor Sans',sans-serif;font-size:14px;color:var(--muted);text-decoration:line-through}
+.sticky-new{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--gold)}
+.sticky-save{background:#E85D5D;color:#fff;font-family:'Tenor Sans',sans-serif;font-size:10px;letter-spacing:.15em;padding:4px 12px;text-transform:uppercase}
+.sticky-btn{font-family:'Tenor Sans',sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:linear-gradient(90deg,var(--gold),var(--gold2));padding:14px 36px;text-decoration:none;white-space:nowrap;transition:transform .2s,box-shadow .2s}
+.sticky-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(201,170,113,.4)}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
+canvas#heroCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:100px 60px 80px 80px;position:relative;z-index:2}
+.hero-right{display:flex;align-items:center;justify-content:center;padding:80px 60px;position:relative;z-index:2}
+
+.badge-launch{display:inline-flex;align-items:center;gap:10px;background:rgba(232,93,93,.15);border:1px solid rgba(232,93,93,.5);padding:8px 18px;margin-bottom:28px;animation:pulse-badge 2s ease-in-out infinite}
+@keyframes pulse-badge{0%,100%{box-shadow:0 0 0 0 rgba(232,93,93,.3)}50%{box-shadow:0 0 0 8px rgba(232,93,93,0)}}
+.badge-launch-dot{width:7px;height:7px;background:#E85D5D;border-radius:50%;animation:blink .8s ease-in-out infinite alternate}
+@keyframes blink{from{opacity:1}to{opacity:.3}}
+.badge-launch-text{font-family:'Tenor Sans',sans-serif;font-size:10px;letter-spacing:.28em;color:#E85D5D;text-transform:uppercase}
+
+.hero-eyebrow{font-family:'Tenor Sans',sans-serif;font-size:11px;letter-spacing:.35em;color:var(--gold);text-transform:uppercase;margin-bottom:18px;opacity:0;animation:fadeup .7s .2s ease forwards}
+.hero-h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(52px,6vw,88px);line-height:.95;letter-spacing:-.02em;margin-bottom:10px;opacity:0;animation:fadeup .8s .4s ease forwards}
+.hero-h1 em{font-style:italic;color:var(--gold);font-weight:400}
+.hero-h1 span{display:block}
+.ornament{display:flex;align-items:center;gap:10px;margin:22px 0 26px;opacity:0;animation:fadeup .6s .6s ease forwards}
+.orn-line{flex:1;max-width:70px;height:1px;background:linear-gradient(to right,rgba(201,170,113,.7),transparent)}
+.orn-diamond{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);flex-shrink:0}
+.hero-sub{font-style:italic;font-size:19px;line-height:1.7;color:rgba(249,245,238,.7);max-width:430px;margin-bottom:32px;opacity:0;animation:fadeup .8s .75s ease forwards}
+
+/* PRICE HERO */
+.price-box{background:rgba(201,170,113,.07);border:1px solid rgba(201,170,113,.2);padding:28px 32px;margin-bottom:32px;opacity:0;animation:fadeup .7s .9s ease forwards;position:relative;overflow:hidden}
+.price-box::before{content:'OFERTA DE LANZAMIENTO';position:absolute;top:10px;right:-30px;background:#E85D5D;color:#fff;font-family:'Tenor Sans',sans-serif;font-size:9px;letter-spacing:.2em;padding:5px 40px;transform:rotate(35deg);transform-origin:center}
+.price-was{font-family:'Tenor Sans',sans-serif;font-size:13px;letter-spacing:.1em;color:var(--muted);margin-bottom:4px}
+.price-was-num{text-decoration:line-through;color:var(--muted)}
+.price-was-num2{font-family:'Playfair Display',serif;font-size:22px;color:rgba(138,138,170,.6);text-decoration:line-through;margin-right:6px}
+.price-now-row{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.price-now{font-family:'Playfair Display',serif;font-size:58px;font-weight:900;line-height:1;background:linear-gradient(135deg,var(--gold),var(--gold3));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.price-currency{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--gold);-webkit-text-fill-color:var(--gold)}
+.price-save-tag{background:#E85D5D;color:#fff;font-family:'Tenor Sans',sans-serif;font-size:11px;letter-spacing:.15em;padding:5px 14px;text-transform:uppercase;align-self:center}
+.price-note{font-family:'Tenor Sans',sans-serif;font-size:11px;letter-spacing:.12em;color:rgba(201,170,113,.6);text-transform:uppercase}
+
+.btn-buy{display:block;text-align:center;font-family:'Tenor Sans',sans-serif;font-size:13px;letter-spacing:.25em;text-transform:uppercase;color:var(--ink);background:linear-gradient(90deg,var(--amber),var(--gold2),var(--amber));background-size:200% 100%;padding:20px 40px;text-decoration:none;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s;animation:btn-shimmer 3s linear infinite,fadeup .6s 1.1s ease both;margin-bottom:14px}
+@keyframes btn-shimmer{0%{background-position:0%}100%{background-position:200%}}
+.btn-buy:hover{transform:translateY(-3px);box-shadow:0 20px 60px rgba(201,170,113,.4)}
+.btn-buy-icon{margin-right:10px;font-size:16px}
+.btn-guarantee{display:flex;align-items:center;justify-content:center;gap:8px;opacity:0;animation:fadeup .6s 1.2s ease forwards}
+.btn-guarantee-icon{font-size:18px}
+.btn-guarantee-text{font-family:'Tenor Sans',sans-serif;font-size:10px;letter-spacing:.18em;color:rgba(201,170,113,.6);text-transform:uppercase}
+
+/* BOOK 3D */
+.book-scene{position:relative;opacity:0;animation:book-float 1.5s .5s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes book-float{from{opacity:0;transform:translateY(50px) rotateX(10deg)}to{opacity:1;transform:translateY(0) rotateX(0)}}
+.book-glow{position:absolute;inset:-80px;background:radial-gradient(ellipse at 50% 50%,rgba(201,170,113,.2) 0%,transparent 70%);animation:glow-pulse 4s ease-in-out infinite;pointer-events:none}
+@keyframes glow-pulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.1);opacity:1}}
+.book-3d{width:270px;height:378px;position:relative;transform:perspective(900px) rotateY(-10deg) rotateX(2deg);transition:transform .6s ease;animation:book-hover 6s ease-in-out infinite}
+@keyframes book-hover{0%,100%{transform:perspective(900px) rotateY(-10deg) rotateX(2deg) translateY(0)}50%{transform:perspective(900px) rotateY(-10deg) rotateX(2deg) translateY(-10px)}}
+.book-3d:hover{animation:none;transform:perspective(900px) rotateY(-4deg) rotateX(1deg)}
+.book-face{position:absolute;inset:0;background:linear-gradient(150deg,#101828,#0d1520,#0a1018);border:1px solid rgba(201,170,113,.5)}
+.book-face::before,.book-face::after{content:'';position:absolute;width:20px;height:20px;border-color:var(--gold);border-style:solid}
+.book-face::before{top:9px;left:9px;border-width:1.5px 0 0 1.5px}
+.book-face::after{bottom:9px;right:9px;border-width:0 1.5px 1.5px 0}
+.book-sidebar{position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(to bottom,var(--amber),var(--gold2),var(--amber))}
+.book-spine{position:absolute;right:-20px;top:3px;bottom:3px;width:20px;background:linear-gradient(to right,#1c2030,#141a28);border-right:1px solid rgba(201,170,113,.1);transform:perspective(300px) rotateY(78deg);transform-origin:left center}
+.book-inner{position:absolute;inset:9px;border:1px solid rgba(201,170,113,.15)}
+.bk-top{position:absolute;top:18px;left:0;right:0;text-align:center;font-family:'Tenor Sans',sans-serif;font-size:7px;letter-spacing:.25em;color:rgba(201,170,113,.55);text-transform:uppercase}
+.bk-mandala{position:absolute;top:38px;left:50%;transform:translateX(-50%);width:62px;height:62px}
+.bk-mandala svg{animation:spin 25s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bk-titles{position:absolute;top:112px;left:20px;right:20px;text-align:center}
+.bk-el{font-family:'Playfair Display',serif;font-style:italic;font-size:9px;color:rgba(201,170,113,.45);letter-spacing:.12em;display:block;margin-bottom:3px}
+.bk-t1{font-family:'Playfair Display',serif;font-size:25px;font-weight:400;color:#fff;line-height:1;display:block}
+.bk-t2{font-family:'Playfair Display',serif;font-size:25px;font-weight:900;color:var(--gold);line-height:1;display:block}
+.bk-rule{width:55%;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);margin:10px auto}
+.bk-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:8.5px;color:var(--gold3);line-height:1.55}
+.bk-badge{position:absolute;bottom:54px;left:50%;transform:translateX(-50%);border:1px solid rgba(201,170,113,.45);background:rgba(201,170,113,.07);padding:7px 18px;text-align:center;white-space:nowrap}
+.bk-b1{font-family:'Tenor Sans',sans-serif;font-size:7px;letter-spacing:.2em;color:var(--gold2);display:block}
+.bk-b2{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:7.5px;color:var(--gold3);display:block;margin-top:2px}
+.bk-foot{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-family:'Tenor Sans',sans-serif;font-size:6px;letter-spacing:.15em;color:rgba(201,170,113,.3);text-transform:uppercase}
+.book-shadow{position:absolute;bottom:-28px;left:5%;right:5%;height:35px;background:radial-gradient(ellipse at 50% 0%,rgba(0,0,0,.7) 0%,transparent 80%);filter:blur(10px)}
+
+/* SOCIAL PROOF */
+.social-proof{background:var(--deep);border-top:1px solid rgba(201,170,113,.1);border-bottom:1px solid rgba(201,170,113,.1);padding:28px 40px;display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap}
+.sp-item{display:flex;align-items:center;gap:12px}
+.sp-icon{font-size:24px}
+.sp-text{font-family:'Tenor Sans',sans-serif;font-size:11px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.sp-text strong{color:var(--gold2);display:block;font-size:16px;letter-spacing:0}
+
+/* SECTIONS */
+.sec{padding:100px 80px;position:relative}
+.sec-tag{font-family:'Tenor Sans',sans-serif;font-size:10px;letter-spacing:.35em;color:var(--gold);text-transform:uppercase;display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.sec-tag::after{content:'';width:36px;height:1px;background:var(--gold)}
+.sec-h2{font-family:'Playfair Display',serif;font-size:clamp(34px,4vw,54px);font-weight:900;line-height:1.05;margin-bottom:20px}
+.sec-h2 em{font-style:italic;color:var(--gold)}
+.sec-p{font-family:'Cormorant Garamond',serif;font-size:18px;line-height:1.85;color:rgba(249,245,238,.65)}
+
+/* PROBLEM SECTION */
+.problem-sec{background:linear-gradient(170deg,var(--ink),#0c1322,var(--ink));padding:100px 80px}
+.problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:60px;background:rgba(201,170,113,.08)}
+.prob-card{background:var(--ink);padding:36px 28px;border-bottom:3px solid transparent;transition:border-color .3s,background .3s}
+.prob-card:hover{background:rgba(201,170,113,.04);border-color:var(--gold)}
+.prob-icon{font-size:32px;margin-bottom:16px;display:block}
+.prob-title{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--ivory);margin-bottom:10px}
+.prob-desc{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:var(--muted);line-height:1.65}
+
+/* CHAPTERS */
+.chapters-sec{padding:100px 80px;background:var(--navy)}
+.ch-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(201,170,113,.1);margin-top:60px}
+.ch-item{padding:28px 24px;border-right:1px solid rgba(201,170,113,.07);border-bottom:1px solid rgba(201,170,113,.07);transition:background .3s;position:relative;overflow:hidden}
+.ch-item:hover{background:rgba(201,170,113,.04)}
+.ch-item:nth-child(3n){border-right:none}
+.ch-num{font-family:'Playfair Display',serif;font-size:44px;font-weight:900;color:rgba(201,170,113,.08);line-height:1;margin-bottom:8px;transition:color .3s}
+.ch-item:hover .ch-num{color:rgba(201,170,113,.18)}
+.ch-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--ivory);line-height:1.3;margin-bottom:5px}
+.ch-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;color:var(--muted);line-height:1.5}
+.ch-item.special{background:rgba(201,170,113,.04);border-left:3px solid var(--gold)}
+.ch-item.special .ch-title{color:var(--gold2)}
+
+/* INCLUDES */
+.includes-sec{display:grid;grid-template-columns:45% 55%}
+.inc-left{background:var(--panel);padding:100px 60px 100px 80px;display:flex;flex-direction:column;justify-content:center}
+.inc-right{padding:80px 70px 80px 50px;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:rgba(201,170,113,.04);align-content:center}
+.inc-card{background:var(--ink);padding:32px 24px;transition:background .3s,transform .3s}
+.inc-card:hover{background:rgba(201,170,113,.04);transform:translateY(-3px)}
+.inc-icon{font-size:28px;margin-bottom:14px;display:block}
+.inc-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--ivory);margin-bottom:7px}
+.inc-desc{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;color:var(--muted);line-height:1.6}
+
+/* TESTIMONIALS */
+.testi-sec{padding:100px 80px;background:var(--deep);border-top:1px solid rgba(201,170,113,.08)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:60px;background:rgba(201,170,113,.06)}
+.testi-card{background:var(--ink);padding:40px 32px;position:relative;transition:background .3s}
+.testi-card:hover{background:#0d1525}
+.testi-card::before{content:'\201C';position:absolute;top:16px;left:24px;font-family:'Playfair Display',serif;font-size:68px;color:rgba(201,170,113,.1);line-height:1}
+.testi-stars{color:var(--gold);font-size:14px;margin-bottom:16px;padding-top:12px;letter-spacing:2px}
+.testi-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;line-height:1.8;color:rgba(249,245,238,.78);margin-bottom:24px}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold3));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:15px;color:var(--ink);flex-shrink:0}
+.testi-name{font-family:'Tenor Sans',sans-serif;font-size:12px;letter-spacing:.1em;color:var(--gold2)}
+.testi-role{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:12px;color:var(--muted)}
+
+/* MARQUEE */
+.marquee-sec{padding:60px 0;overflow:hidden;background:var(--ink);border-top:1px solid rgba(201,170,113,.08);border-bottom:1px solid rgba(201,170,113,.08)}
+.marquee-track{display:flex;gap:60px;animation:marquee 35s linear infinite;white-space:nowrap}
+.marquee-track:hover{animation-play-state:paused}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mq-item{font-family:'Playfair Display',serif;font-style:italic;font-size:17px;color:rgba(201,170,113,.4);display:inline-flex;align-items:center;gap:24px;flex-shrink:0}
+.mq-item strong{color:rgba(201,170,113,.7)}
+.mq-dot{width:4px;height:4px;background:rgba(201,170,113,.25);border-radius:50%;flex-shrink:0}
+
+/* PRINT WARNING */
+.print-sec{padding:80px;background:linear-gradient(135deg,rgba(201,170,113,.08),rgba(201,170,113,.03));border-top:1px solid rgba(201,170,113,.15);border-bottom:1px solid rgba(201,170,113,.15)}
+.print-inner{max-width:860px;margin:0 auto;display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:start}
+.print-icon-wrap{font-size:64px;filter:grayscale(.2)}
+.print-title{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--gold2);margin-bottom:14px}
+.print-text{font-family:'Cormorant Garamond',serif;font-size:18px;line-height:1.85;color:rgba(249,245,238,.75)}
+.print-text strong{color:var(--ivory)}
+
+/* PRICING FINAL */
+.pricing-sec{padding:120px 80px;text-align:center;position:relative;overflow:hidden}
+.pricing-sec::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(201,170,113,.06) 0%,transparent 70%)}
+.price-card{max-width:560px;margin:50px auto 0;background:var(--navy);border:1px solid rgba(201,170,113,.25);padding:50px 50px 40px;position:relative;overflow:hidden}
+.price-card::before{content:'✦  OFERTA ESPECIAL  ✦';position:absolute;top:0;left:0;right:0;background:linear-gradient(90deg,var(--amber),var(--gold2),var(--amber));background-size:200%;animation:btn-shimmer 3s linear infinite;color:var(--ink);font-family:'Tenor Sans',sans-serif;font-size:10px;letter-spacing:.25em;padding:10px;text-align:center;text-transform:uppercase}
+.price-card-top{margin-top:32px}
+.pc-before{font-family:'Tenor Sans',sans-serif;font-size:13px;letter-spacing:.1em;color:var(--muted);margin-bottom:6px}
+.pc-before span{text-decoration:line-through}
+.pc-prices{display:flex;align-items:baseline;justify-content:center;gap:12px;margin-bottom:10px}
+.pc-old{font-family:'Playfair Display',serif;font-size:28px;color:rgba(138,138,170,.5);text-decoration:line-through}
+.pc-new{font-family:'Playfair Display',serif;font-size:72px;font-weight:900;line-height:1;background:linear-gradient(135deg,var(--gold),var(--gold3));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.pc-cur{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--gold);-webkit-text-fill-color:var(--gold)}
+.pc-save{display:inline-block;background:#E85D5D;color:#fff;font-family:'Tenor Sans',sans-serif;font-size:11px;letter-spacing:.18em;padding:6px 20px;text-transform:uppercase;margin-bottom:16px}
+.pc-note{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;color:rgba(201,170,113,.5);margin-bottom:32px}
+.pc-btn{display:block;font-family:'Tenor Sans',sans-serif;font-size:13px;letter-spacing:.25em;text-transform:uppercase;color:var(--ink);background:linear-gradient(90deg,var(--amber),var(--gold2),var(--amber));background-size:200%;animation:btn-shimmer 3s linear infinite;padding:22px 40px;text-decoration:none;margin-bottom:18px;transition:transform .25s,box-shadow .25s}
+.pc-btn:hover{transform:translateY(-3px);box-shadow:0 20px 60px rgba(201,170,113,.4)}
+.pc-guarantee{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px;background:rgba(76,175,125,.08);border:1px solid rgba(76,175,125,.2)}
+.pc-g-icon{font-size:22px}
+.pc-g-text{font-family:'Tenor Sans',sans-serif;font-size:10px;letter-spacing:.18em;color:rgba(76,175,125,.8);text-transform:uppercase}
+.pc-features{margin-top:24px;text-align:left}
+.pc-feat{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(201,170,113,.08);font-family:'Cormorant Garamond',serif;font-size:15px;color:rgba(249,245,238,.7)}
+.pc-feat:last-child{border:none}
+.pc-feat-check{color:var(--gold);font-size:16px;flex-shrink:0}
+
+/* FOOTER */
+footer{background:#040609;border-top:1px solid rgba(201,170,113,.1);padding:48px 80px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:30px}
+.ft-logo{font-family:'Playfair Display',serif;font-size:18px;font-style:italic;color:var(--gold)}
+.ft-mid{font-family:'Tenor Sans',sans-serif;font-size:10px;letter-spacing:.2em;color:rgba(201,170,113,.25);text-align:center;text-transform:uppercase}
+.ft-copy{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;color:var(--muted);text-align:right}
+
+/* REVEAL */
+.sr{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.sr.in{opacity:1;transform:translateY(0)}
+.sr-d1{transition-delay:.1s}.sr-d2{transition-delay:.2s}.sr-d3{transition-delay:.3s}
+
+@keyframes fadeup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hero,.includes-sec{grid-template-columns:1fr}
+  .hero-right,.inc-right{display:none}
+  .hero-left{padding:120px 40px 80px}
+  .problem-grid,.ch-grid,.testi-grid{grid-template-columns:1fr}
+  .sec,.problem-sec,.chapters-sec,.testi-sec,.pricing-sec{padding:80px 40px}
+  .inc-left{padding:80px 40px}
+  .print-inner{grid-template-columns:1fr;gap:20px}
+  .print-sec{padding:60px 40px}
+  footer{grid-template-columns:1fr;text-align:center;padding:40px}
+  .ft-copy{text-align:center}
+  .social-proof{gap:24px;padding:24px 30px}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-r"></div>
+
+<!-- URGENCY BAR -->
+<div class="urgency-bar">
+  <div class="urgency-bar-inner">
+    <span class="urgency-fire">🔥</span>
+    <span class="urgency-text"><strong>OFERTA DE LANZAMIENTO</strong> — Precio especial disponible solo por tiempo limitado</span>
+    <div id="countdown">
+      <div class="cd-unit"><span class="cd-num" id="cd-h">23</span><span class="cd-label">Horas</span></div>
+      <span class="cd-sep">:</span>
+      <div class="cd-unit"><span class="cd-num" id="cd-m">47</span><span class="cd-label">Min</span></div>
+      <span class="cd-sep">:</span>
+      <div class="cd-unit"><span class="cd-num" id="cd-s">59</span><span class="cd-label">Seg</span></div>
+    </div>
+    <span class="urgency-fire">🔥</span>
+  </div>
+</div>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar" id="stickyBar">
+  <div class="sticky-price-wrap">
+    <span class="sticky-old">€97 → €49 → </span>
+    <span class="sticky-new">€19,99</span>
+    <span class="sticky-save">-79% OFF</span>
+  </div>
+  <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:var(--muted)">El Despertar Psicológico — Edición Premium</div>
+  <a href="https://hotmart.com/es/marketplace/productos/el-despertar-psicologico/U104916066A" target="_blank" class="sticky-btn">Comprar ahora →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="heroCanvas"></canvas>
+
+  <div class="hero-left">
+    <div class="badge-launch">
+      <div class="badge-launch-dot"></div>
+      <span class="badge-launch-text">Precio de lanzamiento — Oferta limitada</span>
+    </div>
+
+    <div class="hero-eyebrow">Psicología · Desarrollo Personal · Edición Premium</div>
+
+    <h1 class="hero-h1">
+      <span><em>El Despertar</em></span>
+      <span>Psicológico</span>
+    </h1>
+
+    <div class="ornament">
+      <div class="orn-line"></div>
+      <div class="orn-diamond"></div>
+      <div class="orn-line" style="background:linear-gradient(to left,rgba(201,170,113,.7),transparent)"></div>
+    </div>
+
+    <p class="hero-sub">Un viaje hacia la conciencia, la libertad interior y la coherencia emocional. 120 páginas diseñadas para transformar — no solo para leer.</p>
+
+    <div class="price-box">
+      <div class="price-was">Precio normal: <span class="price-was-num">€97,00</span></div>
+      <div class="price-was" style="margin-bottom:8px">Precio anterior: <span class="price-was-num2">€49,00</span></div>
+      <div class="price-now-row">
+        <span class="price-currency">€</span>
+        <span class="price-now">19,99</span>
+        <span class="price-save-tag">AHORRAS 79%</span>
+      </div>
+      <div class="price-note">⚡ Oferta válida hasta agotar el contador</div>
+    </div>
+
+    <a href="https://hotmart.com/es/marketplace/productos/el-despertar-psicologico/U104916066A" target="_blank" class="btn-buy">
+      <span class="btn-buy-icon">📥</span> Quiero mi libro ahora
+    </a>
+    <div class="btn-guarantee">
+      <span class="btn-guarantee-icon">🔒</span>
+      <span class="btn-guarantee-text">Compra 100% segura · Entrega inmediata en PDF</span>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="book-scene">
+      <div class="book-glow"></div>
+      <div class="book-3d">
+        <div class="book-face">
+          <div class="book-sidebar"></div>
+          <div class="book-inner"></div>
+          <div class="bk-top">Psicología · Desarrollo Personal</div>
+          <div class="bk-mandala">
+            <svg viewBox="0 0 62 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="31" cy="31" r="29" stroke="#C9AA71" stroke-width=".8"/>
+              <circle cx="31" cy="31" r="21" stroke="#C9AA71" stroke-width=".4" stroke-dasharray="3 3"/>
+              <circle cx="31" cy="31" r="3.5" fill="#E3CB8D"/>
+              <g fill="#C9AA71" opacity=".9">
+                <polygon points="31,6 33,20 31,18 29,20"/>
+                <polygon points="56,31 42,33 44,31 42,29"/>
+                <polygon points="31,56 29,42 31,44 33,42"/>
+                <polygon points="6,31 20,29 18,31 20,33"/>
+              </g>
+              <g fill="#C9AA71" opacity=".5">
+                <polygon points="47,15 38,26 40,23 37,24"/><polygon points="47,47 36,38 39,40 38,37"/>
+                <polygon points="15,47 24,36 23,39 26,38"/><polygon points="15,15 26,24 23,22 24,25"/>
+              </g>
+            </svg>
+          </div>
+          <div class="bk-titles">
+            <span class="bk-el">— Un viaje interior —</span>
+            <span class="bk-t1">EL DESPERTAR</span>
+            <span class="bk-t2">PSICOLÓGICO</span>
+            <div class="bk-rule"></div>
+            <span class="bk-sub">Un viaje hacia la conciencia,<br>la libertad interior<br>y la coherencia emocional</span>
+          </div>
+          <div class="bk-badge">
+            <span class="bk-b1">✦ &nbsp;EDICIÓN PREMIUM&nbsp; ✦</span>
+            <span class="bk-b2">15 Caps · 2 Tests · Guía 30 Días</span>
+          </div>
+          <div class="bk-foot">Canal de Psicología y Desarrollo Personal</div>
+        </div>
+        <div class="book-spine"></div>
+      </div>
+      <div class="book-shadow"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<div class="social-proof">
+  <div class="sp-item">
+    <span class="sp-icon">⭐</span>
+    <div class="sp-text"><strong>4.9 / 5</strong>Valoración media</div>
+  </div>
+  <div class="sp-item">
+    <span class="sp-icon">📖</span>
+    <div class="sp-text"><strong>120 pág.</strong>Contenido premium</div>
+  </div>
+  <div class="sp-item">
+    <span class="sp-icon">⚡</span>
+    <div class="sp-text"><strong>Inmediato</strong>Entrega en PDF</div>
+  </div>
+  <div class="sp-item">
+    <span class="sp-icon">🔒</span>
+    <div class="sp-text"><strong>Seguro</strong>Pago protegido</div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem-sec">
+  <div class="sr">
+    <div class="sec-tag">¿Te identificas?</div>
+    <h2 class="sec-h2">Algo en ti opera en<br><em>piloto automático.</em></h2>
+  </div>
+  <div class="problem-grid">
+    <div class="prob-card sr sr-d1">
+      <span class="prob-icon">🔄</span>
+      <div class="prob-title">Repites los mismos patrones</div>
+      <div class="prob-desc">Relaciones que se parecen demasiado a las anteriores. Reacciones que reconoces pero no entiendes del todo.</div>
+    </div>
+    <div class="prob-card sr sr-d2">
+      <span class="prob-icon">😶</span>
+      <div class="prob-title">Te cuesta poner límites</div>
+      <div class="prob-desc">Cedes cuando no quieres ceder. Dices sí cuando querías decir no. Y después te sientes culpable por haberlo hecho.</div>
+    </div>
+    <div class="prob-card sr sr-d3">
+      <span class="prob-icon">🎭</span>
+      <div class="prob-title">No sabes quién eres de verdad</div>
+      <div class="prob-desc">Fuera del personaje que muestras al mundo, ¿quién hay? La respuesta puede sorprenderte — y liberarte.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTERS -->
+<section class="chapters-sec">
+  <div class="sr">
+    <div class="sec-tag">Contenido</div>
+    <h2 class="sec-h2">15 capítulos.<br>Un <em>viaje completo.</em></h2>
+  </div>
+  <div class="ch-grid sr">
+    <div class="ch-item"><div class="ch-num">01</div><div class="ch-title">El personaje que aprendimos a ser</div><div class="ch-sub">La construcción de la identidad social</div></div>
+    <div class="ch-item"><div class="ch-num">02</div><div class="ch-title">El miedo invisible al rechazo</div><div class="ch-sub">Cómo el miedo moldea cada decisión</div></div>
+    <div class="ch-item"><div class="ch-num">03</div><div class="ch-title">La paradoja de la bondad excesiva</div><div class="ch-sub">Por qué la bondad sin límites nos hace invisibles</div></div>
+    <div class="ch-item"><div class="ch-num">04</div><div class="ch-title">Las dinámicas invisibles de poder</div><div class="ch-sub">Autonomía, dependencia y equilibrio relacional</div></div>
+    <div class="ch-item"><div class="ch-num">05</div><div class="ch-title">El magnetismo invisible</div><div class="ch-sub">Coherencia interna como atracción natural</div></div>
+    <div class="ch-item"><div class="ch-num">06</div><div class="ch-title">El ciclo de los patrones emocionales</div><div class="ch-sub">Por qué repetimos lo que más nos duele</div></div>
+    <div class="ch-item special"><div class="ch-num">✦</div><div class="ch-title">Test I — Autoevaluación</div><div class="ch-sub">Patrones emocionales y relacionales</div></div>
+    <div class="ch-item"><div class="ch-num">07</div><div class="ch-title">La ilusión de la madurez emocional</div><div class="ch-sub">Experiencia sin conciencia no es madurez</div></div>
+    <div class="ch-item"><div class="ch-num">08</div><div class="ch-title">La manipulación que no parece manipulación</div><div class="ch-sub">Reconocer lo invisible en las relaciones</div></div>
+    <div class="ch-item"><div class="ch-num">09</div><div class="ch-title">El peso de la autopercepción</div><div class="ch-sub">Mirarse vs. realmente verse</div></div>
+    <div class="ch-item"><div class="ch-num">10</div><div class="ch-title">Presencia psicológica</div><div class="ch-sub">El arte de estar verdaderamente presente</div></div>
+    <div class="ch-item"><div class="ch-num">11</div><div class="ch-title">El equilibrio entre empatía y fuerza</div><div class="ch-sub">Conexión sin disolución</div></div>
+    <div class="ch-item"><div class="ch-num">12</div><div class="ch-title">Ver sin juzgar</div><div class="ch-sub">La mente que observa sin etiquetar</div></div>
+    <div class="ch-item"><div class="ch-num">13</div><div class="ch-title">Entender sin absorber</div><div class="ch-sub">Compasión con límites claros</div></div>
+    <div class="ch-item special"><div class="ch-num">✦</div><div class="ch-title">Test II — Autoevaluación</div><div class="ch-sub">Tu nivel de libertad psicológica</div></div>
+    <div class="ch-item"><div class="ch-num">14</div><div class="ch-title">La libertad psicológica</div><div class="ch-sub">Responder desde elección, no desde reacción</div></div>
+    <div class="ch-item"><div class="ch-num">15</div><div class="ch-title">El despertar silencioso</div><div class="ch-sub">El proceso sin final que transforma todo</div></div>
+    <div class="ch-item" style="background:rgba(201,170,113,.03)"><div class="ch-num" style="font-size:26px;color:rgba(201,170,113,.12)">APÉ</div><div class="ch-title" style="color:var(--gold2)">Apéndices I · II · III</div><div class="ch-sub">Plan 30 días · Glosario · Diario personal</div></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-sec">
+  <div class="marquee-track">
+    <span class="mq-item"><strong>"El patrón cambia cuando lo ves mientras ocurre."</strong><span class="mq-dot"></span></span>
+    <span class="mq-item">La libertad interior no llega como revelación — llega como <strong>una pausa.</strong><span class="mq-dot"></span></span>
+    <span class="mq-item"><strong>"Dar sin límites no es virtud — es ansiedad disfrazada."</strong><span class="mq-dot"></span></span>
+    <span class="mq-item">No hay magnetismo sin coherencia. <strong>Y no hay coherencia sin honestidad.</strong><span class="mq-dot"></span></span>
+    <span class="mq-item"><strong>"La madurez real es poder sentir sin ser dominado por lo que sientes."</strong><span class="mq-dot"></span></span>
+    <span class="mq-item">El despertar no es un destino. <strong>Es una forma de vivir.</strong><span class="mq-dot"></span></span>
+    <span class="mq-item"><strong>"El patrón cambia cuando lo ves mientras ocurre."</strong><span class="mq-dot"></span></span>
+    <span class="mq-item">La libertad interior no llega como revelación — llega como <strong>una pausa.</strong><span class="mq-dot"></span></span>
+    <span class="mq-item"><strong>"Dar sin límites no es virtud — es ansiedad disfrazada."</strong><span class="mq-dot"></span></span>
+    <span class="mq-item">No hay magnetismo sin coherencia. <strong>Y no hay coherencia sin honestidad.</strong><span class="mq-dot"></span></span>
+    <span class="mq-item"><strong>"La madurez real es poder sentir sin ser dominado por lo que sientes."</strong><span class="mq-dot"></span></span>
+    <span class="mq-item">El despertar no es un destino. <strong>Es una forma de vivir.</strong><span class="mq-dot"></span></span>
+  </div>
+</div>
+
+<!-- INCLUDES -->
+<section class="includes-sec">
+  <div class="inc-left">
+    <div class="sr">
+      <div class="sec-tag">Herramientas</div>
+      <h2 class="sec-h2">Diseñado para el<br>trabajo <em>real.</em></h2>
+      <p class="sec-p" style="margin-top:16px">Cada elemento fue pensado para que el aprendizaje no se quede en la página. Para que se integre en tu vida con herramientas concretas que puedes usar hoy.</p>
+    </div>
+  </div>
+  <div class="inc-right">
+    <div class="inc-card sr"><span class="inc-icon">✏️</span><div class="inc-title">Ejercicios de 5 pasos</div><div class="inc-desc">Uno por capítulo. Para aplicar en tu vida real, no solo para leer.</div></div>
+    <div class="inc-card sr sr-d1"><span class="inc-icon">💬</span><div class="inc-title">Páginas de reflexión</div><div class="inc-desc">Con preguntas guiadas y espacio real para escribir tu proceso.</div></div>
+    <div class="inc-card sr sr-d2"><span class="inc-icon">📊</span><div class="inc-title">Tablas de síntesis</div><div class="inc-desc">Comparativas visuales que resumen cada capítulo al instante.</div></div>
+    <div class="inc-card sr sr-d3"><span class="inc-icon">🧪</span><div class="inc-title">2 Tests completos</div><div class="inc-desc">Mide tu punto de partida y tu avance real al terminar.</div></div>
+    <div class="inc-card sr"><span class="inc-icon">📅</span><div class="inc-title">Guía práctica 30 días</div><div class="inc-desc">Semana a semana. Tareas concretas para integrar el aprendizaje.</div></div>
+    <div class="inc-card sr sr-d1"><span class="inc-icon">📓</span><div class="inc-title">Diario de autoobservación</div><div class="inc-desc">Prompts de escritura para registrar tu proceso interior.</div></div>
+  </div>
+</section>
+
+<!-- PRINT WARNING -->
+<div class="print-sec">
+  <div class="print-inner sr">
+    <div class="print-icon-wrap">🖨️</div>
+    <div>
+      <div class="print-title">⚠️ Importante: este libro hay que imprimirlo</div>
+      <p class="print-text">
+        Este producto se entrega en <strong>PDF digital con acceso inmediato</strong>. Para aprovecharlo al 100% es <strong>imprescindible imprimirlo</strong>.<br><br>
+        El libro fue diseñado con páginas específicas para completar a mano: ejercicios con espacio para escribir, tests para responder, tablas para completar y toda la guía de 30 días con seguimiento diario.<br><br>
+        Escribir a mano no es un detalle menor — <strong>es parte del proceso de transformación</strong>. Puedes imprimirlo en casa o en cualquier copistería por un coste mínimo.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testi-sec">
+  <div class="testi-grid">
+    <div class="testi-card sr">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Este libro me hizo ver patrones que llevaban años operando de manera invisible. El capítulo sobre el miedo al rechazo fue un antes y un después en cómo tomo mis decisiones."</p>
+      <div class="testi-author"><div class="testi-av">M</div><div><div class="testi-name">María G.</div><div class="testi-role">Psicóloga, 34 años</div></div></div>
+    </div>
+    <div class="testi-card sr sr-d1">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Nunca había leído algo que describiera tan bien la diferencia entre bondad genuina y bondad reactiva. Cambió completamente la forma en que me relaciono con quienes más quiero."</p>
+      <div class="testi-author"><div class="testi-av">C</div><div><div class="testi-name">Carlos R.</div><div class="testi-role">Empresario, 41 años</div></div></div>
+    </div>
+    <div class="testi-card sr sr-d2">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Los ejercicios son lo que marca la diferencia. No es solo leer — es aplicar y sentir cómo algo cambia. Hice el plan de 30 días completo y los resultados fueron absolutamente reales."</p>
+      <div class="testi-author"><div class="testi-av">A</div><div><div class="testi-name">Andrea L.</div><div class="testi-role">Coach, 29 años</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING FINAL -->
+<section class="pricing-sec" id="comprar">
+  <div class="sr">
+    <div class="sec-tag" style="justify-content:center"><div style="width:30px;height:1px;background:var(--gold)"></div>El momento es ahora<div style="width:30px;height:1px;background:var(--gold)"></div></div>
+    <h2 class="sec-h2" style="max-width:600px;margin:0 auto">¿Listo para mirarte<br>con <em>honestidad total?</em></h2>
+  </div>
+  <div class="price-card sr">
+    <div class="price-card-top">
+      <div class="pc-before">Precio original: <span>€97,00</span> · Precio anterior: <span>€49,00</span></div>
+      <div class="pc-prices">
+        <span class="pc-old">€49</span>
+        <span class="pc-cur">€</span>
+        <span class="pc-new">19,99</span>
+      </div>
+      <div class="pc-save">🔥 Ahorras 79% — Solo por tiempo limitado</div>
+      <div class="pc-note">Oferta válida mientras dure el contador de lanzamiento</div>
+      <a href="https://hotmart.com/es/marketplace/productos/el-despertar-psicologico/U104916066A" target="_blank" class="pc-btn">📥 Quiero mi libro ahora</a>
+      <div class="pc-guarantee">
+        <span class="pc-g-icon">🔒</span>
+        <span class="pc-g-text">Compra 100% segura · Entrega inmediata en PDF · Hotmart</span>
+      </div>
+      <div class="pc-features">
+        <div class="pc-feat"><span class="pc-feat-check">✦</span> eBook PDF de 120 páginas — Edición Premium</div>
+        <div class="pc-feat"><span class="pc-feat-check">✦</span> 15 capítulos de psicología y desarrollo personal</div>
+        <div class="pc-feat"><span class="pc-feat-check">✦</span> Ejercicios prácticos en cada capítulo</div>
+        <div class="pc-feat"><span class="pc-feat-check">✦</span> 2 tests de autoevaluación completos</div>
+        <div class="pc-feat"><span class="pc-feat-check">✦</span> Guía práctica de 30 días</div>
+        <div class="pc-feat"><span class="pc-feat-check">✦</span> Diario de autoobservación personal</div>
+        <div class="pc-feat"><span class="pc-feat-check">✦</span> Acceso inmediato tras la compra</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-logo">El Despertar Psicológico</div>
+  <div class="ft-mid">✦ &nbsp; Canal de Psicología y Desarrollo Personal &nbsp; ✦</div>
+  <div class="ft-copy">© Todos los derechos reservados.<br>Producto digital — Formato PDF</div>
+</footer>
+
+<script>
+/* CURSOR */
+const cur=document.getElementById('cur'),curR=document.getElementById('cur-r');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+(function tick(){cur.style.left=mx+'px';cur.style.top=my+'px';rx+=(mx-rx)*.13;ry+=(my-ry)*.13;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(tick)})();
+
+/* COUNTDOWN — 23h 47m 59s from load */
+let total = 23*3600 + 47*60 + 59;
+function updateCD(){
+  if(total<=0){total=23*3600+47*60+59}
+  const h=Math.floor(total/3600),m=Math.floor((total%3600)/60),s=total%60;
+  document.getElementById('cd-h').textContent=String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent=String(m).padStart(2,'0');
+  document.getElementById('cd-s').textContent=String(s).padStart(2,'0');
+  total--;
+}
+updateCD(); setInterval(updateCD,1000);
+
+/* STICKY BAR */
+const stickyBar=document.getElementById('stickyBar');
+window.addEventListener('scroll',()=>{stickyBar.classList.toggle('visible',window.scrollY>600)});
+
+/* SCROLL REVEAL */
+const srs=document.querySelectorAll('.sr');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*70);obs.unobserve(e.target)}});
+},{threshold:.08});
+srs.forEach(el=>obs.observe(el));
+
+/* HERO CANVAS */
+const canvas=document.getElementById('heroCanvas');
+const ctx=canvas.getContext('2d');
+let W,H,pts=[],t=0;
+function resize(){W=canvas.offsetWidth;H=canvas.offsetHeight;canvas.width=W;canvas.height=H}
+resize(); window.addEventListener('resize',resize);
+class P{constructor(){this.reset()}reset(){this.x=Math.random()*W;this.y=Math.random()*H;this.s=Math.random()*1.4+.3;this.v=Math.random()*.25+.08;this.a=Math.random()*Math.PI*2;this.al=Math.random()*.35+.08;this.life=0;this.max=Math.random()*280+180}update(){this.life++;this.x+=Math.cos(this.a)*this.v;this.y+=Math.sin(this.a)*this.v;if(this.life>this.max)this.reset()}draw(){const p=this.life/this.max,f=p<.2?p/.2:p>.8?(1-p)/.2:1;ctx.globalAlpha=this.al*f;ctx.fillStyle='#C9AA71';ctx.beginPath();ctx.arc(this.x,this.y,this.s,0,Math.PI*2);ctx.fill()}}
+for(let i=0;i<100;i++)pts.push(new P());
+function drawRings(){const cx=W*.72,cy=H*.5;[70,140,210,290,380].forEach((r,i)=>{ctx.globalAlpha=.03-i*.004;ctx.strokeStyle='#C9AA71';ctx.lineWidth=.6;ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke()})}
+function drawLines(){const cx=W*.72,cy=H*.5;ctx.globalAlpha=.015;ctx.strokeStyle='#C9AA71';ctx.lineWidth=.4;for(let i=0;i<12;i++){const a=(i/12)*Math.PI*2+t*.004;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*450,cy+Math.sin(a)*450);ctx.stroke()}}
+(function loop(){ctx.clearRect(0,0,W,H);t++;drawLines();drawRings();ctx.globalAlpha=1;pts.forEach(p=>{p.update();p.draw()});requestAnimationFrame(loop)})();
+</script>
+</body>
+</html>
